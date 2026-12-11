@@ -26,7 +26,7 @@ Repoet `peohol/app-prinsipper` er kilden til de felles prinsippene, ikke prosjek
 ## 3. Etabler arbeidsflyten
 
 - Ta rollen som koordinator. Ved større arbeid fordeler du velavgrensede oppgaver på uavhengige arbeidstråder med tydelige mål og akseptansekriterier. Bruk GitHub Issues og PR-er, ikke individuelle samtaler, som felles arbeidsminne.
-- Sett opp og aktiver uavhengige kontrolltråder som følger PR-ene fortløpende. Sørg for at de kan følge opp rettinger og kontrollere den siste versjonen før sammenslåing. Etablér et reelt fungerende opplegg med de mulighetene plattformen gir; en skrevet instruks er ikke alene en fungerende kontrollordning.
+- Sett opp og aktiver uavhengige kontrolltråder som følger PR-ene fortløpende. Sørg for at de kan følge opp rettinger og kontrollere den siste versjonen før sammenslåing. Etabler et reelt fungerende opplegg med de mulighetene plattformen gir; en skrevet instruks er ikke alene en fungerende kontrollordning.
 - Det er kontrollørene, ikke implementeringstrådene, som avgjør om en PR kan slås sammen. Etabler forholdsmessige kontroller med vekt på måloppnåelse, reelle brukerflyter, risiko og enkelhet. Grønne automatiske kontroller er nødvendige der de er påkrevd, men er ikke tilstrekkelige alene.
 - Kontrollørene skal merge godkjente PR-er uten menneskelig mellomledd, med unntak av PR-er som krever eksplisitt menneskelig godkjenning. Etabler en tydelig måte å markere disse på, og respekter grenbeskyttelse og andre godkjenningskrav.
 - Sørg for at alle tråder kjenner sine oppgaver, styrende instrukser og kriterier for å melde fra til mennesket. Hold kommunikasjonen kort og enkel, normalt på norsk.
@@ -35,7 +35,7 @@ Repoet `peohol/app-prinsipper` er kilden til de felles prinsippene, ikke prosjek
 
 - Etabler en enkel, modulær arkitektur og et felles designsystem for appens UI. Bruk `/frontend-design` ved vesentlig UI-arbeid der skillen er tilgjengelig. Sørg for god mobiltilpasning og tilgjengelighet. Design eventuelt admin-UI som et ordinært, intuitivt brukergrensesnitt, ikke en teknisk konsoll.
 - Etabler relevante test- og kontrollrutiner. Test det som har betydning for reell funksjonalitet og risiko. Innfør hensiktsmessig sikkerhet, tilgangskontroll, datahåndtering, logging og gjenoppretting etter appens behov.
-- Rigge infrastruktur og eventuell Vercel-integrasjon slik at unødvendige preview- og produksjonsdeployments ikke opprettes. Forhåndsvisninger skal bare opprettes når menneskelig UI-vurdering er nødvendig før merge. Begrens også unødvendige databasekall og øvrige driftskostnader.
+- Rigg infrastruktur og eventuell Vercel-integrasjon slik at unødvendige preview- og produksjonsdeployments ikke opprettes. Forhåndsvisninger skal bare opprettes når menneskelig UI-vurdering er nødvendig før merge. Begrens også unødvendige databasekall og øvrige driftskostnader.
 - Opprett bare dokumentasjonen og automatikken som faktisk trengs. Innfør en varig praksis for å fjerne overflødig kode, stiler, tester, avhengigheter, dokumentasjon og unødvendige arbeidsprosesser.
 
 ## 5. Gjennomfør og verifiser
