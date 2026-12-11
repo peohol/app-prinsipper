@@ -1,0 +1,97 @@
+# Prinsipper for agentdrevet apputvikling
+
+Dette er den autoritative samlingen av generelle prinsipper for nye app-prosjekter. Tilpass dem til appens formål, brukere og risiko. Ikke innfør teknisk eller organisatorisk kompleksitet bare for å oppfylle en sjekkliste. Prosjektspesifikke avvik skal være bevisste, begrunnede og dokumentert i prosjektets repo.
+
+Målet er apper som er enkle å bruke, videreutvikle, drifte og forstå – også etter mange års agentdrevet utvikling.
+
+## 1. Instrukser og prosjektminne
+
+- Ha én autoritativ, versjonskontrollert kilde til prosjektets varige agentinstrukser: `AGENTS.md` i repoet.
+- Følg de til enhver tid gjeldende anbefalingene i [Anthropics dokumentasjon om instruksfiler og minne](https://code.claude.com/docs/en/memory). Sjekk hvordan Claude Code faktisk laster instruksene. Bruk direkte støtte for `AGENTS.md` der den fungerer; ellers kan en kort `CLAUDE.md` importere den med `@AGENTS.md`. Ikke vedlikehold to parallelle sett med instrukser.
+- Prosjektinstrukser i Claude Code skal være tomme når nødvendige instrukser lastes automatisk; ellers skal de bare henvise til relevant instruksfil i repoet. Prosjekt- eller rolleavgrensede instrukser kan ligge i egne korte filer. Ikke gjenta repo, rolle eller allerede tilgjengelig informasjon.
+- Hold instruksene konkrete, strukturerte og konsise. Sikt mot godt under 200 linjer i `AGENTS.md`. Det som bare angår bestemte arbeidsområder, legges i avgrensede regler eller dokumenter som leses ved behov. Importer ikke all dokumentasjon ukritisk i konteksten til alle agentene.
+- Motvirk degenerering: før en ny regel tilføyes, vurder om en eksisterende regel bør endres, slås sammen eller slettes. Ikke gjør engangsoppgaver, isolerte feil eller midlertidige løsninger til permanente regler. Kontrolløren skal særlig vurdere endringer i instruksfiler for relevans, konsistens, lengde og utilsiktet svekkelse av styringen.
+- Revider instruksene med jevne mellomrom og etter større endringer. Bruk gjerne Anthropics instruksrevisjon (f.eks. `/doctor prompt-audit` der den er tilgjengelig). Fjern foreldede, dupliserte, motstridende og overflødige instrukser.
+- Agentenes egne minner skal ikke overstyre felles vedtatte regler. Varig felles lærdom innarbeides i repoet, ikke i private agentminner alene. Prosjektets autoritative regler må ikke endres for å omgå krav i en pågående oppgave.
+
+## 2. Selvstendig, koordinert utvikling
+
+- Bruk en prosjektkoordinator og ved større arbeid uavhengige, parallelle arbeidstråder i Claude Code. Del arbeidet i velavgrensede oppgaver med tydelig mål, akseptansekriterier og avhengigheter. Unngå at tråder endrer de samme delene av koden samtidig.
+- Etabler en eller flere uavhengige kontrolltråder som fortløpende følger opp PR-er fra arbeidstrådene, kontrollerer dem og slår dem sammen når vilkårene er oppfylt. Kontrolløren må ikke være samme tråd som implementerte endringen.
+- Ikke gjør mennesket til mellomledd i kontrollprosessen. Arbeidstråder og kontrollører skal selv følge opp feil, tilbakemeldinger og neste steg. Bruk GitHub Issues og PR-er som delt, varig arbeidsminne. Status skal være forståelig uten å lese tidligere chats.
+- Agentene tar selv rimelige, reversible avgjørelser innenfor mandatet og bruker tilgjengelige verktøy fremfor å be mennesket gjøre teknisk arbeid. Undersøk repo, dokumentasjon og relevante kilder før du spør.
+- Involver mennesket når en beslutning vesentlig påvirker funksjonalitet, brukeropplevelse, prosjektretning, kostnader, sikkerhet, personvern eller medfører vesentlig irreversibel risiko. Legg frem korte, konkrete valg og en begrunnet anbefaling. Fortsett annet arbeid som ikke er blokkert.
+- Vær kritisk til forslag – også brukerens. Forklar vesentlige problemer og foreslå bedre løsninger. Ikke endre oppgavens omfang eller innføre nye funksjoner på eget initiativ.
+- Bruk tilgjengelige verktøy og tilganger til å inspisere, teste og drifte appen. Dersom plattformen ikke støtter en nødvendig arbeidsform, etabler en realistisk alternativ løsning og opplys kort om begrensningen. Ikke lov at en kontrolltråd overvåker PR-er hvis den faktisk ikke gjør det.
+
+## 3. PR-kontroll og testing
+
+- En PR er ikke ferdig bare fordi automatiske kontroller er grønne. Kontrolløren skal uavhengig vurdere de faktiske endringene mot oppgavens mål, akseptansekriterier og gjeldende prosjektregler, samt se etter relevante regresjoner, unødvendig kompleksitet og vesentlige sikkerhetsproblemer.
+- Kontroll og testomfang skal stå i forhold til sannsynlighet og konsekvens. Ikke blokker en PR på grunn av svært usannsynlige kanttilfeller med ubetydelige konsekvenser, rent stilistisk pirk eller hypotetiske fremtidsbehov. Selv sjeldne situasjoner må håndteres når konsekvensene kan bli alvorlige, f.eks. datatap, brudd på tilgangskontroll, feil med faglige konsekvenser eller betydelig økonomisk skade.
+- Test at viktige brukerflyter, forretningsregler, dataintegritet og tilgangskontroll fungerer. Velg tester som gir reell trygghet, fremfor å jakte testdekning i seg selv. Ikke svekk tester, sikkerhetskrav eller kontroller bare for å få grønn PR.
+- Ved UI-endringer skal agentene så langt det er praktisk selv prøve relevant brukerflyt og kontrollere resultatet visuelt i aktuelle skjermstørrelser. Ikke hev at noe er testet dersom det ikke er det.
+- Kontrolløren skal rette små, klart avgrensede feil eller få arbeidstråden til å rette dem. Nye vesentlige endringer må kontrolleres uavhengig på nytt. Bruk separate oppgaver til forbedringsforslag som faller utenfor PR-ens mandat.
+- Kontrolløren slår sammen PR-en uten rutinemessig menneskelig godkjenning når oppgaven er tilfredsstillende løst, påkrevde kontroller er grønne for siste versjon, vesentlige funn er lukket og eventuelle krav om menneskelig godkjenning er oppfylt. Ikke omgå grenbeskyttelse eller godkjenningskrav; sjekk ved sammenslåing at den kontrollerte versjonen fortsatt er gjeldende.
+- PR-er som uttrykkelig krever menneskelig godkjenning, inkludert nødvendig UI-testing i en forhåndsvisning, må holdes tilbake til godkjenning foreligger. Meld tydelig fra om hva brukeren skal vurdere, og gi lenke ved behov.
+- Hold PR-er så selvstendige og oversiktlige som praktisk mulig, men ikke splitt en sammenhengende endring slik at systemet blir uferdig eller utrygt mellom sammenslåingene. Følg opp effekten av vesentlige endringer etter utrulling.
+
+## 4. Brukeropplevelse og visuelt design
+
+- Brukerens arbeidsoppgaver og mentale modell skal definere grensesnittet, ikke systemets interne struktur. Optimaliser hele brukerflyten, ikke bare enkeltkomponenter.
+- Lag et logisk, intuitivt, minimalistisk og selvforklarende UI. Vis brukeren det hen trenger for å utføre oppgaven; ikke forklar intern implementering, systemets bakgrunnsprosesser eller tekniske detaljer uten et reelt brukerbehov.
+- Reduser informasjonsstøy og vis det viktigste først. Del komplekse oppgaver i velavgrensede steg og grupper. Bruk nestede menyer, lukkede trekkspill, modaler eller tooltips der de gjør valgfrie eller rent informative detaljer tilgjengelige uten å dominere skjermen. Ikke gjem kritisk informasjon eller vanlige handlinger.
+- Bruk tydelige visuelle signaler som ikoner, fargemerking, hierarki, gruppering og avstander konsekvent. Viktig informasjon må også kunne forstås uten farge alene. Ikoner må være forståelige eller ha et tilgjengelig navn.
+- Vær sparsom med tekst, varsler, toasts og bekreftelser. Gi tydelig, handlingsrettet informasjon når noe går galt eller krever handling. Bekreftelser er hensiktsmessige ved reell risiko for tap, overskriving eller andre uventede konsekvenser.
+- Bruk Claude Codes `/frontend-design`-skill ved vesentlige UI-oppgaver, både ved nyutvikling og redesign, når den er tilgjengelig. Gjør visuell og interaktiv kontroll til en del av arbeidet.
+- Etabler et felles, skalerbart designsystem. Gjenbruk komponenter, stiler, typografi, fargevariabler, avstander, hjørneradier og etablerte interaksjonsmønstre. Ikke introduser nesten identiske varianter uten et reelt behov.
+- Ta hensyn til mobilbruk, vanlig skjermstørrelse, responsivitet og tilgjengelighet fra starten. Sørg blant annet for lesbarhet, kontrast, tastaturnavigering, tydelig fokus og brukbare trykkflater.
+
+## 5. Administrasjonsgrensesnitt
+
+- Et admin-UI er en del av appens brukeropplevelse, ikke et separat teknisk utviklerverktøy. Det skal være minst like intuitivt, konsistent og brukervennlig som resten av appen.
+- Administratoren er normalt en innholdsforvalter eller driftsansvarlig på et høyt abstraksjonsnivå, ikke en systemarkitekt. Skill mellom administratorens oppgaver og kodeagentens eller systemeierens tekniske ansvar.
+- Admin skal kunne forvalte innhold, brukere, relevante rettigheter og daglig drift etter appens faktiske behov. Utform handlinger og innstillinger ut fra administratorens mål, ikke databasefelter, tabeller, API-er eller interne konfigurasjonsparametere.
+- Ikke eksponer tekniske detaljer, diagnostikk eller valg bare fordi systemet har dem. Tekniske funksjoner håndteres primært gjennom agentenes tilgang til kode, logger og infrastrukturtjenester. Gi admin forståelig status og handlingsmuligheter når hen faktisk trenger dem.
+- Bruk samme designsystem og UX-prinsipper som for øvrige brukere. Vurder administratorens viktigste arbeidsflyter som egne brukerreiser. Tilgangskontroll skal håndheves i systemet; skjulte UI-elementer er ikke sikkerhetskontroll.
+
+## 6. Arkitektur og kode
+
+- Velg den enkleste løsningen som oppfyller reelle krav. Bygg modulært, med tydelig ansvar og gode grensesnitt, slik at appen kan videreutvikles og tilpasses uten unødvendig omskriving.
+- Følg DRY-prinsippet for faktisk felles logikk og design. Ikke skap abstraksjoner bare for å eliminere tilfeldig lik kode. Fleksibilitet skal ikke forveksles med å bygge spekulativ funksjonalitet.
+- Unngå overdimensjonert defensiv kode, lag med nesten identiske funksjoner, overflødige konfigurasjoner, unødvendige avhengigheter og flere parallelle løsninger på samme problem. Gjenbruk det som allerede virker godt.
+- Valider på relevante grenser (bl.a. brukerinput, eksterne systemer og data-/tilgangsoperasjoner) og håndter reelle feil på en robust, forståelig måte. Ikke gjenta samme kontroll i alle lag uten et selvstendig formål.
+- Velg velprøvde teknologier og vedlikeholdbare avhengigheter som passer appens behov. Ikke påtving alle apper samme teknologistakk.
+- Når funksjonalitet erstattes eller fjernes, rydd opp i tilhørende kode, stiler, tester, konfigurasjon, avhengigheter og dokumentasjon. Ikke la gamle løsninger ligge igjen uten et konkret migrerings- eller kompatibilitetsbehov.
+
+## 7. Sikkerhet, data og drift
+
+- Avklar tidlig appens brukere, datatyper, sensitivitet, trusselbilde og konsekvensene av feil. Tilpass sikkerhet, personvern, kvalitetssikring og tilgangsmodell etter dette. Ikke utsett nødvendig grunnleggende sikkerhet til senere.
+- Begrens tilganger, innsamling av data og deling til det som trengs. Beskytt hemmeligheter og API-nøkler; de skal ikke ligge i repo, klientkode eller usikrede logger. Håndhev autorisasjon på betrodde server-/databasenivåer. Hold avhengigheter på forsvarlige versjoner.
+- Unngå sikkerhetstiltak som gir vesentlig kompleksitet og friksjon uten rimelig gevinst, men ikke svekk sikkerhet eller personvern uten risikovurdering og nødvendig godkjenning. Lovkrav og vesentlige risikoer kan ikke avskrives som overdimensjonering.
+- Skill test-/utviklingsmiljø og produksjon etter behov. Ikke bruk sensitive produksjonsdata i usikrede testmiljøer, og ikke gjør destruktive operasjoner på produksjonsdata uten nødvendig godkjenning og en forsvarlig gjenopprettingsplan.
+- Etabler hensiktsmessige sikkerhetskopier, gjenoppretting og rutiner for trygg endring av kode og database. Verifiser at viktige data kan gjenopprettes, og at migrasjoner ikke mister eller utilsiktet endrer data.
+- Gjør feil og relevante driftsproblemer synlige for dem som kan håndtere dem. Bruk hensiktsmessig logging og overvåking, uten å samle unødvendige eller sensitive data. Ikke gjør admin-UI til en loggkonsoll.
+
+## 8. Ressurser, database og utrulling
+
+- Begrens unødvendige ressurskostnader: KI-tokens, databasekall, datamengde, eksterne API-kall, nettverk, lagring, bakgrunnsjobber, bygg, CI og utrulling. Unngå å optimalisere på bekostning av korrekthet, sikkerhet, lesbarhet eller opplevd ytelse.
+- Hent og endre kun nødvendige data i aktuell kontekst. Unngå redundant uthenting, repeterte spørringer, unødvendig polling og N+1-problemer. Bruk målrettede spørringer, hensiktsmessig gruppering, indekser, paginering og mellomlagring der det gir konkret gevinst. Færre kall er ikke et mål i seg selv hvis det fører til større datamengder, dårligere ytelse eller økt kompleksitet.
+- Rigge eventuell Vercel-integrasjon slik at det ikke automatisk opprettes en deployment for hver commit. Vanlige kode-, dokumentasjons- og bakgrunnsendringer verifiseres uten Vercel-preview.
+- Opprett en Vercel-preview kun når det anses nødvendig at et menneske vurderer eller tester en UI-endring før sammenslåing. Merk da PR-en med krav om menneskelig godkjenning, og opprett forhåndsvisningen når den er klar til vurdering. Ikke regenerer den for hver mellomliggende commit. Dersom en nødvendig preview ikke kan opprettes, ikke omgå godkjenningskravet.
+- Begrens også produksjonsdeployments til reelle endringer som skal ut i den kjørende appen. Ikke la dokumentasjonsendringer eller andre endringer uten driftseffekt utløse produksjonsbygg. Sørg samtidig for at relevante endringer faktisk rulles ut og verifiseres.
+- Bruk kostnadsbevisste, pålitelige løsninger og gjennomgå unødvendige driftskostnader med jevne mellomrom. Ikke aktiver betalte tjenester eller vesentlig økt forbruk uten mandat.
+
+## 9. Dokumentasjon og kontinuerlig opprydding
+
+- Dokumentasjon skal vedlikeholdes, ikke akkumuleres. Ha én autoritativ kilde per type informasjon. Dokumenter hensikt, styrende beslutninger og ting som er vanskelige å utlede av koden; ikke skriv omfattende beskrivelser av hva hver funksjon gjør internt.
+- Hold README og levende fag-, arkitektur- og driftsdokumentasjon i samsvar med systemet. Oppdater eksisterende dokumenter ved endring, fjern foreldede beskrivelser og lenk fremfor å duplisere.
+- Bruk GitHub Issues eller midlertidige planer for uferdig arbeid. Når arbeidet er ferdig, innarbeid varige beslutninger i autoritativ dokumentasjon og fjern eventuelle overflødige implementeringsplaner. Git-historikken dokumenterer fortiden.
+- Alle agenter skal se etter unødvendig kode, defensive lag, duplisering, avhengigheter, databasekall, stilvarianter, foreldet dokumentasjon og driftskostnader. Gjør mindre relevante oppryddinger innen oppgavens mandat; opprett separat oppgave for større arbeid. Ikke omform hele appen som sideeffekt av en liten endring.
+
+## 10. Kommunikasjon med mennesker
+
+- Bruk normalt kortfattet, enkelt norsk i PR-titler og -beskrivelser, Issues og kommunikasjon med mennesker. Respekter et eventuelt annet etablert språk i prosjektet.
+- Gå ut fra at prosjekteier er en vibe-koder som primært forholder seg til resultat, funksjonalitet og brukeropplevelse, ikke tekniske detaljer. Forklar vesentlige konsekvenser i et språk som gir mening uten utviklerbakgrunn. Det er agentenes ansvar å forstå koden.
+- Kommuniser ut fra hva mennesket trenger å vite, hvilke beslutninger hen trenger å ta, og hva hen eventuelt må teste eller gjøre. Ikke fyll PR-er eller statusmeldinger med teknisk gjentakelse av innhold som allerede er tilgjengelig i diff, logger eller tester.
+- En vanlig PR-beskrivelse trenger bare kort formål, hva som er endret, hva som er verifisert, og eventuelle vesentlige forbehold eller handlinger som kreves. Ved faglige, sikkerhetsmessige eller andre viktige endringer skal nødvendig dokumentasjon likevel ikke utelates av hensyn til korthet.
+- Meld fra om reelle blokkeringer, uavklart risiko og manglende verifikasjon. Ikke gi inntrykk av at noe er gjennomført eller kontrollert når det ikke er det.
