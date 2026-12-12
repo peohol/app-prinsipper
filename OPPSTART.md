@@ -34,7 +34,7 @@ Repoet `peohol/app-prinsipper` er kilden til de felles prinsippene, ikke prosjek
 ## 4. Legg til rette for varig kvalitet
 
 - Etabler en enkel, modulær arkitektur og et felles designsystem for appens UI. Bruk `/frontend-design` ved vesentlig UI-arbeid der skillen er tilgjengelig. Sørg for god mobiltilpasning og tilgjengelighet. Design eventuelt admin-UI som et ordinært, intuitivt brukergrensesnitt, ikke en teknisk konsoll.
-- Etabler relevante test- og kontrollrutiner. Test det som har betydning for reell funksjonalitet og risiko. Innfør hensiktsmessig sikkerhet, tilgangskontroll, datahåndtering, logging og gjenoppretting etter appens behov.
+- Etabler relevante, risikobaserte test- og kontrollrutiner etter prinsippene i §3: raske, målrettede kontroller underveis og bredere kontroller når endringens virkning og risiko tilsier det. Rigg også CI etter disse prinsippene, slik at omfattende tester, bygg og testdatabaseoppsett ikke gjentas unødvendig for små endringer. Innfør hensiktsmessig sikkerhet, tilgangskontroll, datahåndtering, logging og gjenoppretting etter appens behov.
 - Rigg infrastruktur og eventuell Vercel-integrasjon slik at unødvendige preview- og produksjonsdeployments ikke opprettes. Forhåndsvisninger skal bare opprettes når menneskelig UI-vurdering er nødvendig før merge. Begrens også unødvendige databasekall og øvrige driftskostnader.
 - Opprett bare dokumentasjonen og automatikken som faktisk trengs. Innfør en varig praksis for å fjerne overflødig kode, stiler, tester, avhengigheter, dokumentasjon og unødvendige arbeidsprosesser.
 
