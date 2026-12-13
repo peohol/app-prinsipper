@@ -40,7 +40,7 @@ Målet er apper som er enkle å bruke, videreutvikle, drifte og forstå – ogs�
 
 ## 4. Brukeropplevelse og visuelt design
 
-- Brukerens arbeidsoppgaver og mentale modell skal definere grensesnittet, ikke systemets interne struktur. Optimaliser hele brukerflyten, ikke bare enkeltkomponenter.
+- Det er brukerens arbeidsoppgaver og mentale modell, ikke systemets interne struktur, som skal definere grensesnittet. Optimaliser hele brukerflyten, ikke bare enkeltkomponenter.
 - Lag et logisk, intuitivt, minimalistisk og selvforklarende UI. Vis brukeren det hen trenger for å utføre oppgaven; ikke forklar intern implementering, systemets bakgrunnsprosesser eller tekniske detaljer uten et reelt brukerbehov.
 - Reduser informasjonsstøy og vis det viktigste først. Del komplekse oppgaver i velavgrensede steg og grupper. Bruk nestede menyer, lukkede trekkspill, modaler eller tooltips der de gjør valgfrie eller rent informative detaljer tilgjengelige uten å dominere skjermen. Ikke gjem kritisk informasjon eller vanlige handlinger.
 - Bruk tydelige visuelle signaler som ikoner, fargemerking, hierarki, gruppering og avstander konsekvent. Viktig informasjon må også kunne forstås uten farge alene. Ikoner må være forståelige eller ha et tilgjengelig navn.
