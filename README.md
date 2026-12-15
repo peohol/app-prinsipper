@@ -14,6 +14,8 @@ Beskriv også appens formål og krav dersom koordinatoren ikke allerede kjenner 
 
 Meldingen er en engangsoppstart, ikke en permanent prosjektinstruks. Når oppstarten er gjennomført, skal appens eget repo inneholde nødvendige instrukser.
 
+En bestilt implementering følges normalt helt frem til sammenslåing og ordinær automatisk utrulling. En uavhengig kontrollør slår sammen når vilkårene er oppfylt. Vil du selv vurdere en bestemt PR først, kan du be om at den holdes åpen.
+
 ## Dokumenter
 
 - [OPPSTART.md](OPPSTART.md) – den gjenbrukbare oppstartsprompten for Claude Code.
@@ -27,7 +29,7 @@ Felles lærdom innarbeides her når vi får nye erfaringer. Endre eller konsolid
 Eksisterende app-prosjekter beholder sine lokale instrukser inntil en oppdatering er bestilt. Dette forhindrer at endringer i en felles regel uventet påvirker et pågående prosjekt. For bevisst å oppdatere et eksisterende prosjekt kan du gi koordinatoren denne meldingen:
 
 ```
-Les https://github.com/peohol/app-prinsipper/blob/main/OPPSTART.md og innrett prosjektet etter gjeldende prinsipper. Bevar fungerende løsninger og prosjektspesifikke vedtak; innfør nødvendige tilpasninger uten unødvendig omskriving.
+Les https://github.com/peohol/app-prinsipper/blob/main/OPPSTART.md og innrett prosjektet etter gjeldende prinsipper. Vurder også om lokale godkjenningskrav er nødvendige. Bevar fungerende løsninger og gjeldende prosjektvedtak. Unngå unødvendig omskriving.
 ```
 
 Prinsippene styrer hvordan arbeidet skal utføres, ikke hvilke apper som skal bygges eller hvilke teknologier som alltid skal brukes.
