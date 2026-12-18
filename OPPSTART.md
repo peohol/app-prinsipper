@@ -34,7 +34,7 @@ Repoet `peohol/app-prinsipper` er kilden til de felles prinsippene, ikke prosjek
 ## 4. Legg til rette for varig kvalitet
 
 - Velg en enkel, modulær arkitektur. Del forretningsregler og tilgangskontroll på tvers av appens grensesnitt. La et felles designsystem vokse med behovene. Bruk `/frontend-design` ved vesentlig UI-arbeid der skillen er tilgjengelig.
-- Prioriter mobiltilpasning, tilgjengelighet, rask respons og kontinuitet i de viktigste brukerflytene. Gi administratorer et like intuitivt grensesnitt som øvrige brukere. Vurder hvor brukeren kan miste arbeid eller misforstå resultatet.
+- Prioriter mobiltilpasning, tilgjengelighet, rask respons og kontinuitet i de viktigste brukerflytene. Gi administratorer et like intuitivt grensesnitt som øvrige brukere. Vurder hvor brukeren kan miste arbeid eller misforstå resultatet. Ved KI eller annen automatisering, prøv om brukeren kan fullføre oppgaven uten å føre tilsyn med systemets interne arbeid, og fortsatt oppdage og rette viktige feil.
 - Tilpass testing og CI til risikoen etter § 3. Bruk målrettede kontroller underveis og bredere kontroll ved behov. Unngå unødvendig gjentakelse av tester, bygg og oppsett av testdatabaser. Bruk en uavhengig fasit for viktige beregninger og regler der det er praktisk mulig.
 - Tilpass sikkerhet, agenttilganger, datahåndtering, logging og gjenoppretting til appens behov. Planlegg trygg overgang mellom versjoner ved vesentlige endringer.
 - Rigg infrastruktur og eventuell Vercel-integrasjon slik at unødvendige preview- og produksjonsdeployments ikke opprettes. Forhåndsvisninger skal bare opprettes når menneskelig UI-vurdering er nødvendig før merge. Begrens også unødvendige databasekall og øvrige driftskostnader.
